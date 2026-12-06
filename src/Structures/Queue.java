@@ -77,4 +77,18 @@ public class Queue <T> {
         }
         return deletedValue;
     }
+    
+    public T getFront(){
+        if(!isEmpty()){
+            return queue[front];
+        }
+        return null;
+    }
+    
+    public T getRear(){
+        if(!isEmpty()){
+            return queue[rear];
+        }
+        return null;
+    }
 }

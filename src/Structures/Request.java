@@ -4,9 +4,10 @@
  */
 package Structures;
 
+import Utils.PriorityLevel;
 import Utils.ProblemType;
 import Utils.Status;
-import java.util.Date;
+import java.time.LocalDate;
 
 /**
  *
@@ -19,13 +20,13 @@ public class Request {
     private String department;
     private String description;
     private ProblemType problemType;
-    private int priorityLevel;
-    private Date regDate;
-    private int status;
+    private PriorityLevel priorityLevel;
+    private LocalDate regDate;
+    private Status status;
     
     public Request(){}
     
-    public Request(int _folio, String _username, String _deparment, String _description, ProblemType _type, int _priority, Date _registry){
+    public Request(int _folio, String _username, String _deparment, String _description, ProblemType _type, PriorityLevel _priority, LocalDate _registry){
         this.folio = _folio;
         this.username = _username;
         this.department = _deparment;
@@ -33,7 +34,7 @@ public class Request {
         this.problemType = _type;
         this.priorityLevel = _priority;
         this.regDate = _registry;
-        this.status = 0;
+        this.status = Status.PENDIENTE;
     }
 
     // Validar antes de insertar
@@ -57,15 +58,15 @@ public class Request {
         this.problemType = problemType;
     }
 
-    public void setPriorityLevel(int priorityLevel) {
+    public void setPriorityLevel(PriorityLevel priorityLevel) {
         this.priorityLevel = priorityLevel;
     }
 
-    public void setRegDate(Date regDate) {
+    public void setRegDate(LocalDate regDate) {
         this.regDate = regDate;
     }
     
-    public void setStatus(int status){
+    public void setStatus(Status status){
         this.status = status;
     }
 
@@ -89,16 +90,16 @@ public class Request {
         return problemType.name();
     }
 
-    public int getPriorityLevel() {
+    public PriorityLevel getPriorityLevel() {
         return priorityLevel;
     }
 
-    public Date getRegDate() {
+    public LocalDate getRegDate() {
         return regDate;
     }
     
-    public String getStatus(){
-        return Status.values()[status].name();
+    public Status getStatus(){
+        return status;
     }
     
     @Override
@@ -113,4 +114,7 @@ public class Request {
         return true;
     }
     
+    public Object[] getRow(){
+        return new Object[]{folio, username, department, problemType, priorityLevel, regDate};
+    }
 }

@@ -4,6 +4,18 @@
  */
 package Forms;
 
+import Structures.Request;
+import Utils.PriorityLevel;
+import Utils.ProblemType;
+import Utils.Validations;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.Date;
+import javax.swing.ComboBoxModel;
+import javax.swing.JComboBox;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 
 /**
  *
@@ -12,12 +24,16 @@ package Forms;
 public class Modulo1 extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Modulo1.class.getName());
+    private DateTimeFormatter format;
     
     /**
      * Creates new form Modulo1
      */
     public Modulo1() {
         initComponents();
+        llenarComboBox(jComboBox1, ProblemType.values());
+        llenarComboBox(jComboBox3, PriorityLevel.values());
+        format = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     }
 
     /**
@@ -65,9 +81,8 @@ public class Modulo1 extends javax.swing.JFrame {
 
         jLabel6.setText("Fecha de Registro:");
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "hardware", "software", "red", "otro" }));
-
         jButton1.setText("Registrar");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jButton2.setText("Consultar");
 
@@ -84,8 +99,6 @@ public class Modulo1 extends javax.swing.JFrame {
         jScrollPane1.setViewportView(jTable1);
 
         jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "RH", "Admin", "Finanzas", "Ventas", "Produccion" }));
-
-        jComboBox3.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Alta", "Media", "Baja" }));
 
         jLabel7.setBackground(new java.awt.Color(204, 240, 130));
         jLabel7.setFont(new java.awt.Font("Segoe UI Symbol", 0, 24)); // NOI18N
@@ -207,6 +220,42 @@ public class Modulo1 extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+        boolean validText = Validations.isValidTextFields(jTextField1, jTextField2, jTextField3, jTextField4);
+        boolean validCombo = Validations.isValidOptionField(jComboBox1, jComboBox2, jComboBox3);
+        
+        if(Validations.countRequest() == Menu.requests.length){
+            
+        }
+        
+        if(!validText || !validCombo){
+            JOptionPane.showMessageDialog(null, "Error: existen campos no validos, todos los campos son obligatorios");
+        }else{
+            int folio;
+            LocalDate fechaReg;
+            try{
+                folio = Integer.parseInt(jTextField1.getText());
+                String fecha = jTextField4.getText();
+                fechaReg = LocalDate.parse(fecha, format);
+                if (Validations.isValidFolio(folio)) {
+                    String nombreUsuario = jTextField2.getText();
+                    String descripcion = jTextField3.getText();
+                    String departamento = jComboBox2.getSelectedItem().toString();
+                    ProblemType tipoProb = (ProblemType) jComboBox1.getSelectedItem();
+                    PriorityLevel nivelPrio = (PriorityLevel) jComboBox3.getSelectedItem();
+                    
+                    Menu.requests[Validations.countRequest()] = new Request(folio, nombreUsuario, departamento, descripcion, tipoProb, nivelPrio, fechaReg);
+                    llenarTabla();
+                }else{
+                    JOptionPane.showMessageDialog(null, "Error: Folio no valido");
+                }
+            }catch(Exception e){
+                JOptionPane.showMessageDialog(null, "Error: " + e.getMessage());
+            }
+        }
+    }//GEN-LAST:event_jButton1ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -230,6 +279,20 @@ public class Modulo1 extends javax.swing.JFrame {
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new Modulo1().setVisible(true));
+    }
+    
+    public void llenarComboBox(JComboBox combo, Object[] values){
+        for(int i = 0; i < values.length; i++){
+            combo.addItem(values[i]);
+        }
+    }
+    
+    public void llenarTabla(){
+        DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+        model.setRowCount(0);
+        for(int i = 0; i < Validations.countRequest(); i++){
+            model.addRow(Menu.requests[i].getRow());
+        }
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
