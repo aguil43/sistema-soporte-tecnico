@@ -4,6 +4,7 @@
  */
 package Forms;
 
+
 /**
  *
  * @author Mimi
@@ -11,7 +12,7 @@ package Forms;
 public class Modulo1 extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Modulo1.class.getName());
-
+    
     /**
      * Creates new form Modulo1
      */

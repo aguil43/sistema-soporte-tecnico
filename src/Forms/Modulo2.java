@@ -4,6 +4,10 @@
  */
 package Forms;
 
+import Structures.Queue;
+import Structures.Request;
+import Utils.Validations;
+
 /**
  *
  * @author Mimi
@@ -11,12 +15,17 @@ package Forms;
 public class Modulo2 extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Modulo2.class.getName());
+    private Queue<Request> requestQueue;
 
     /**
      * Creates new form Modulo2
      */
     public Modulo2() {
         initComponents();
+        requestQueue = new Queue(Validations.countRequest());
+        
+        llenarQueue();
+        mostrarQueue();
     }
 
     /**
@@ -67,6 +76,33 @@ public class Modulo2 extends javax.swing.JFrame {
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new Modulo2().setVisible(true));
+    }
+    
+    public void llenarQueue(){
+        int requests = Validations.countRequest();
+        for (int i = 0; i < requests; i++) {
+            if (Menu.requests[i].getPriorityLevel() == 0) {
+                requestQueue.insert(Menu.requests[i]);
+            }
+        }
+        for (int i = 0; i < requests; i++) {
+            if (Menu.requests[i].getPriorityLevel() == 1) {
+                requestQueue.insert(Menu.requests[i]);
+            }
+        }
+        for (int i = 0; i < requests; i++) {
+            if (Menu.requests[i].getPriorityLevel() == 2) {
+                requestQueue.insert(Menu.requests[i]);
+            }
+        }
+    }
+    
+    public void mostrarQueue(){
+        for(int i = 0; i < requestQueue.size(); i++){
+            Request aux = requestQueue.delete();
+            // agregar el folio a una tabla
+            requestQueue.insert(aux);
+        }
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
